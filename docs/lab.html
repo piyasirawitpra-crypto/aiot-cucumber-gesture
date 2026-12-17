@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ห้องทดลอง | แตงกวารู้ท่า</title>
+<meta name="description" content="เก็บข้อมูล สอน AI และให้ AI สั่งไฟบนบอร์ด Cucumber ในหน้าเดียว">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%232c7d43'/%3E%3Ccircle cx='16' cy='16' r='12' fill='%23e9f5d6'/%3E%3Ccircle cx='16' cy='9' r='2' fill='%23f0b91f'/%3E%3Ccircle cx='10' cy='19' r='2' fill='%23f0b91f'/%3E%3Ccircle cx='22' cy='19' r='2' fill='%23f0b91f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="index.html">แตงกวารู้ท่า</a><a href="index.html">หน้าแรก</a><a href="setup.html">เตรียมบอร์ด</a><a href="lab.html" aria-current="page">ห้องทดลอง</a><a href="learn.html">บทเรียน</a><a href="ai-log.html">ทำงานกับ AI</a></div></nav>
+<main>
+<div class="wrap lab">
+<aside class="live" aria-label="ค่าสดจากบอร์ด">
+<div class="status"><span id="dot" class="dot"></span><span id="status" role="status"></span></div>
+<div id="slice"></div>
+<div><canvas id="acc"></canvas><p class="key">ความเร่ง x y z (5 วินาทีล่าสุด)</p>
+<canvas id="gyro"></canvas><p class="key">ความเร็วการหมุน x y z</p></div>
+<div id="simbar" class="simbar" hidden><p class="key" style="margin-top:12px">ให้บอร์ดจำลองทำท่า</p><div class="row" id="simbtns"></div></div>
+</aside>
+<div>
+<section>
+<h1 style="font-size:1.9rem">ห้องทดลอง</h1>
+<h2>1. เชื่อมบอร์ด</h2>
+<p id="message" class="note warn" role="alert" hidden></p>
+<div class="ways">
+<div class="way"><h3>สาย USB</h3><p id="usb-note">ง่ายสุด ใช้ Chrome หรือ Edge บนคอมพิวเตอร์</p><button id="usb">เชื่อมทาง USB</button></div>
+<form class="way" id="wifi-join"><h3>Wi-Fi</h3><p>ใช้บนมือถือได้ ใส่รหัสห้องของบอร์ด</p><input id="room" placeholder="ck-xxxxxxxx" aria-label="รหัสห้อง" pattern="[A-Za-z0-9\-]{4,20}" required autocapitalize="none"><button>เชื่อมทาง Wi-Fi</button></form>
+<div class="way"><h3>บอร์ดจำลอง</h3><p>ไม่มีบอร์ดก็ลองได้ครบทุกขั้น สัญญาณสร้างจากสูตร</p><button id="sim" class="plain">ใช้บอร์ดจำลอง</button></div>
+</div>
+<details id="wifi" hidden style="margin-top:14px"><summary>ตั้ง Wi-Fi ให้บอร์ด เพื่อใช้แบบไร้สาย</summary>
+<p id="wifi-state"></p>
+<form id="wifi-form" class="row"><input id="ssid" placeholder="ชื่อ Wi-Fi (2.4 GHz)" aria-label="ชื่อ Wi-Fi" required maxlength="32"><input id="pass" type="password" placeholder="รหัส Wi-Fi" aria-label="รหัส Wi-Fi" maxlength="63" autocomplete="off"><button>บันทึกลงบอร์ด</button></form>
+<p style="margin-top:.6em">รหัสส่งผ่านสาย USB ไปเก็บในบอร์ด ไม่ขึ้นอินเทอร์เน็ต</p>
+<p id="phone" class="note" hidden>เปิดลิงก์นี้บนมือถือหรือเครื่องอื่นได้ แล้วถอดสายไปใช้ powerbank<br><a id="phone-link"></a></p>
+</details>
+</section>
+<section>
+<h2>2. เก็บข้อมูล</h2>
+<p>กดเก็บแล้วทำท่านั้นต่อเนื่อง 8 วินาที เก็บท่าละ 2 รอบขึ้นไป แต่ละรอบให้วางมือหรือเปลี่ยนมุมเล็กน้อย</p>
+<div id="rec" class="note" role="status" hidden><b id="rec-text"></b><div class="progress"><i id="rec-bar"></i></div></div>
+<div id="gestures"></div>
+<div class="row"><button id="add" class="plain small">เพิ่มท่า</button><button id="csv" class="plain small">ดาวน์โหลดข้อมูล (CSV)</button><button id="clear" class="plain small">ล้างข้อมูล</button></div>
+</section>
+<section>
+<h2>3. สอน AI</h2>
+<div class="row"><button id="teach">สอน AI</button><span id="teach-hint"></span></div>
+<div id="result" hidden>
+<canvas id="loss" role="img" aria-label="กราฟความผิดพลาดลดลงระหว่างสอน"></canvas><p id="epoch"></p>
+<div id="outcome" hidden><p id="score" class="score"></p><p id="score-note"></p><div class="scroll"><table id="matrix" class="matrix"></table></div></div>
+</div>
+</section>
+<section>
+<h2>4. ให้ AI สั่งไฟ</h2>
+<p id="use-wait">สอน AI ก่อน แล้วส่วนนี้จะเปิดให้ใช้</p>
+<div id="use" hidden>
+<div id="bars"></div>
+<label for="threshold">มั่นใจอย่างน้อย <span id="threshold-value">80%</span> จึงยอมทำตาม</label><br>
+<input id="threshold" type="range" min="40" max="99" value="80" style="width:min(100%,360px)">
+<p>กฎอีกข้อ: ต้องทายท่าเดิมติดกัน 3 ครั้ง (0.6 วินาที) ไฟจึงเปลี่ยน</p>
+<h3>คำสั่งที่ส่งไปบอร์ด</h3><ul id="log"></ul>
+</div>
+</section>
+</div>
+</div>
+</main>
+<footer><div class="wrap">
+<p id="author"></p>
+<p><a data-repo="">โค้ดทั้งหมดบน GitHub</a> · สัญญาอนุญาต MIT · ได้แนวคิดการสอนจาก <a href="https://vsupacha.github.io/aiot-for-beginners/">AIoT for Beginners</a></p>
+</div></footer>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/lab.js"></script>
+</body>
+</html>

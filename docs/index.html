@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แตงกวารู้ท่า: เรียน AIoT ด้วยการสอนบอร์ดให้จำท่ามือ</title>
+<meta name="description" content="บทเรียน AIoT สำหรับนักเรียนมัธยม ใช้บอร์ด Cucumber และ AI ที่ฝึกเองในเบราว์เซอร์">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%232c7d43'/%3E%3Ccircle cx='16' cy='16' r='12' fill='%23e9f5d6'/%3E%3Ccircle cx='16' cy='9' r='2' fill='%23f0b91f'/%3E%3Ccircle cx='10' cy='19' r='2' fill='%23f0b91f'/%3E%3Ccircle cx='22' cy='19' r='2' fill='%23f0b91f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="index.html">แตงกวารู้ท่า</a><a href="index.html" aria-current="page">หน้าแรก</a><a href="setup.html">เตรียมบอร์ด</a><a href="lab.html">ห้องทดลอง</a><a href="learn.html">บทเรียน</a><a href="ai-log.html">ทำงานกับ AI</a></div></nav>
+<main>
+<header class="hero"><div class="wrap">
+<div>
+<h1>สอนแตงกวาให้จำท่ามือของคุณ</h1>
+<p>ถือบอร์ด Cucumber แล้วเขย่า บิด หรือวางนิ่ง สอน AI ด้วยข้อมูลที่คุณเก็บเอง จากนั้นให้ AI สั่งไฟบนบอร์ดเปลี่ยนสีตามท่า</p>
+<div class="row"><a class="btn seed" href="lab.html">ลองเลย ไม่มีบอร์ดก็ได้</a><a class="btn plain" style="color:#fff;box-shadow:inset 0 0 0 1.5px #9dbd94" href="setup.html">มีบอร์ดแล้ว เริ่มเตรียมบอร์ด</a></div>
+</div>
+<figure><div id="hero-slice"></div><figcaption>ภาพเคลื่อนไหวจากสัญญาณจำลอง</figcaption></figure>
+</div></header>
+<section><div class="wrap">
+<h2>AIoT คือของที่รู้สึกได้ คิดได้ และลงมือทำได้</h2>
+<p>ในโครงงานนี้ข้อมูลวิ่งเป็นวงกลม เริ่มที่มือของคุณ และจบที่ไฟบนบอร์ดในมือคุณ</p>
+<ol class="flow">
+<li><b>รู้สึก</b><span>เซ็นเซอร์ MPU-6050 วัดการเคลื่อนไหว 50 ครั้งต่อวินาที</span></li>
+<li><b>ส่งต่อ</b><span>บอร์ดส่งตัวเลขมาที่เบราว์เซอร์ ทาง USB หรือ Wi-Fi</span></li>
+<li><b>คิด</b><span>AI ในเบราว์เซอร์ทายว่าเป็นท่าไหน และมั่นใจแค่ไหน</span></li>
+<li><b>ลงมือทำ</b><span>ถ้ามั่นใจพอ หน้าเว็บสั่งให้ไฟบนบอร์ดเปลี่ยนสี</span></li>
+</ol>
+<p><b>IoT</b> คือช่วงรู้สึก ส่งต่อ และลงมือทำ ส่วน <b>AI</b> คือช่วงคิด รวมกันจึงเป็น AIoT</p>
+</div></section>
+<section><div class="wrap two">
+<div><h2>เรียนแล้วจะทำอะไรได้</h2>
+<ul>
+<li>อธิบายได้ว่าเซ็นเซอร์เปลี่ยนการเคลื่อนไหวเป็นตัวเลขอย่างไร</li>
+<li>เก็บข้อมูลและฝึก AI ขนาดเล็กด้วยตัวเอง</li>
+<li>ตรวจได้ว่า AI เก่งจริง หรือแค่จำข้อสอบ</li>
+<li>บอกได้ว่าทำไมไม่ควรให้ AI สั่งงานตรง ๆ โดยไม่มีกฎคุม</li>
+</ul></div>
+<div><h2>ต้องมีอะไรบ้าง</h2>
+<ul>
+<li>คอมพิวเตอร์ที่มี Chrome หรือ Edge</li>
+<li>บอร์ด <b>Cucumber RS</b> และสาย USB-C ที่ส่งข้อมูลได้</li>
+<li>เวลาประมาณ 60 นาที</li>
+</ul>
+<p>ไม่ต้องต่อวงจรเพิ่ม เซ็นเซอร์และไฟอยู่บนบอร์ดแล้ว ถ้ายังไม่มีบอร์ด ใช้บอร์ดจำลองในห้องทดลองได้ทุกขั้น</p></div>
+</div></section>
+<section><div class="wrap">
+<h2>เหมาะกับใคร</h2>
+<p>นักเรียนมัธยมที่ยังไม่เคยเขียนโปรแกรม และครูที่อยากมีกิจกรรม AIoT หนึ่งคาบ นักเรียนที่อยากไปต่อสามารถเปิดดูโค้ดได้ทุกบรรทัด โดยส่วน AI อยู่ใน <a data-repo="/blob/main/docs/js/ai.js">ไฟล์เดียว</a></p>
+<a class="btn" href="learn.html">ดูบทเรียนและใบกิจกรรม</a>
+</div></section>
+</main>
+<footer><div class="wrap">
+<p id="author"></p>
+<p><a data-repo="">โค้ดทั้งหมดบน GitHub</a> · สัญญาอนุญาต MIT · ได้แนวคิดการสอนจาก <a href="https://vsupacha.github.io/aiot-for-beginners/">AIoT for Beginners</a></p>
+</div></footer>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/home.js"></script>
+</body>
+</html>

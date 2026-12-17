@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ทำงานกับ AI | แตงกวารู้ท่า</title>
+<meta name="description" content="วิธีสั่งงานและตรวจงาน AI ที่ใช้สร้างโครงงานนี้">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%232c7d43'/%3E%3Ccircle cx='16' cy='16' r='12' fill='%23e9f5d6'/%3E%3Ccircle cx='16' cy='9' r='2' fill='%23f0b91f'/%3E%3Ccircle cx='10' cy='19' r='2' fill='%23f0b91f'/%3E%3Ccircle cx='22' cy='19' r='2' fill='%23f0b91f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="index.html">แตงกวารู้ท่า</a><a href="index.html">หน้าแรก</a><a href="setup.html">เตรียมบอร์ด</a><a href="lab.html">ห้องทดลอง</a><a href="learn.html">บทเรียน</a><a href="ai-log.html" aria-current="page">ทำงานกับ AI</a></div></nav>
+<main>
+<section><div class="wrap">
+<h1>สั่ง AI อย่างไร และตรวจอย่างไร</h1>
+<p>โครงงานนี้ใช้ Claude เป็นผู้ช่วยออกแบบ เขียนโค้ด และทดสอบ หน้านี้บอกว่าอะไรตรวจแล้ว ตรวจด้วยวิธีไหน และอะไรที่ต้องให้คนลองกับบอร์ดจริง</p>
+<ol class="flow">
+<li><b>สั่ง</b><span>บอกเป้าหมาย ข้อกำหนด 5 ข้อ ตัวอย่าง และรุ่นบอร์ด</span></li>
+<li><b>AI ทำ</b><span>อ่านตัวอย่างกับเอกสารบอร์ด เสนอแบบ แล้วเขียนโค้ด</span></li>
+<li><b>ตรวจ</b><span>คอมไพล์ รันชุดทดสอบ ดูภาพหน้าจอ แล้วลองกับบอร์ด</span></li>
+<li><b>แก้</b><span>ส่งอาการที่เห็นจริงกลับไป แล้ววนตรวจอีกรอบ</span></li>
+</ol>
+</div></section>
+<section><div class="wrap">
+<h2>คำสั่งตั้งต้น</h2>
+<pre><code>ศึกษาตัวอย่างจากเว็บ AIoT for Beginners แล้วสร้าง project ของตัวเอง
+- deploy โค้ดและเอกสารบน GitHub Pages
+- ใช้บอร์ด Cucumber
+- AI ทำงานบน PC, Colab หรือ smartphone
+- UI เป็นหน้าเว็บของ project หรือ Telegram
+- เป้าหมายคือสอนให้รู้จักเทคโนโลยี AIoT</code></pre>
+<h2>การตัดสินใจสำคัญ</h2>
+<div class="scroll"><table>
+<tr><th>เรื่อง</th><th>เลือก</th><th>เพราะ</th></tr>
+<tr><td>หัวข้อ</td><td>จำท่ามือ ไม่ทำโคมไฟซ้ำตัวอย่าง</td><td>ใช้เซ็นเซอร์ที่อยู่บนบอร์ดแล้ว ไม่ต้องต่อวงจร และผู้เรียนได้ฝึก AI เอง</td></tr>
+<tr><td>AI</td><td>เครือข่ายประสาทขนาดเล็กในเบราว์เซอร์บน PC</td><td>ไม่ต้องติดตั้ง ไม่ต้องมี API key และอ่านโค้ดได้ในไฟล์เดียว</td></tr>
+<tr><td>UI</td><td>หน้าเว็บของโครงงานบน GitHub Pages</td><td>บทเรียนกับห้องทดลองอยู่ที่เดียวกัน</td></tr>
+<tr><td>การเชื่อมบอร์ด</td><td>USB และ Wi-Fi (MQTT)</td><td>ถ้า Wi-Fi ห้องเรียนใช้ไม่ได้ ยังเรียนต่อทาง USB ได้</td></tr>
+<tr><td>ใครเปลี่ยนสีไฟ</td><td>AI แค่ทาย ส่วนกฎเป็นคนสั่ง</td><td>กฎตรวจสอบได้ คือมั่นใจถึงเกณฑ์และทายซ้ำ 3 ครั้ง</td></tr>
+</table></div>
+</div></section>
+<section><div class="wrap">
+<h2>ตรวจแล้วในเครื่อง</h2>
+<p>ผลเมื่อ 17 ธันวาคม 2026 รันซ้ำได้จากโฟลเดอร์ <a data-repo="/tree/main/tests"><code>tests</code></a></p>
+<div class="scroll"><table>
+<tr><th>ตรวจอะไร</th><th>ตรวจอย่างไร</th><th>ผล</th></tr>
+<tr><td>เฟิร์มแวร์</td><td>คอมไพล์จริงด้วย ESP32 core 3.3.0 ทั้งแบบเปิดและปิด USB CDC On Boot</td><td>ผ่านทั้งสองแบบ ใช้พื้นที่โปรแกรม 71% และ 69%</td></tr>
+<tr><td>AI เรียนได้จริง</td><td>สอนและสอบด้วยสัญญาณจำลอง 10 ชุดที่ต่างกัน</td><td>ถูกเกิน 95% ทุกชุด</td></tr>
+<tr><td>วิธีวัดผลไม่หลอกตัวเอง</td><td>ให้ AI แยกท่าที่เหมือนกันทุกอย่าง ซึ่งไม่ควรแยกได้</td><td>คะแนนเฉลี่ยต่ำกว่า 60% ตามที่ควรเป็น</td></tr>
+<tr><td>กฎสั่งไฟ</td><td>ป้อนคำทายที่มั่นใจ ไม่มั่นใจ และสลับไปมา</td><td>ไฟเปลี่ยนเฉพาะตอนเข้ากฎ</td></tr>
+<tr><td>ข้อความแปลกปลอม</td><td>ส่งข้อความผิดรูปแบบ 8 แบบ</td><td>ถูกทิ้งทั้งหมด</td></tr>
+<tr><td>หน้าเว็บทั้งเส้นทาง</td><td>เปิดใน Chromium แล้วเก็บข้อมูล สอน และดูคำสั่งไฟ ผ่านบอร์ดจำลองและบอร์ดปลอมทาง MQTT ส่วนทาง USB ตรวจการรับข้อมูลและการตั้ง Wi-Fi</td><td>ผ่าน</td></tr>
+</table></div>
+<h2>สิ่งที่พบตอนตรวจและแก้แล้ว</h2>
+<ul>
+<li>ถ้าบอร์ดหลุดระหว่างเก็บข้อมูล แถบ “กำลังเก็บ” จะค้างบนจอ จึงให้ซ่อนทันทีที่หลุด</li>
+<li>ภาพหน้าจอแสดงว่าข้อความทับเมล็ดแตงกวา และพอไฟแดงแล้วดูเป็นแตงโม จึงย้ายสีไฟไปเป็นวงแหวนแทน โค้ดทดสอบจับเรื่องนี้ไม่ได้ ต้องดูด้วยตา</li>
+</ul>
+</div></section>
+<section><div class="wrap">
+<h2>ต้องให้คนตรวจกับบอร์ดจริง</h2>
+<p>ผลข้างบนใช้บอร์ดปลอมและสัญญาณจำลอง จึงยังไม่ยืนยันว่าบอร์ดจริงทำงานครบ</p>
+<!-- แก้คำว่า "ยังไม่ได้ตรวจ" เป็นผลที่เห็นจริง เช่น "ผ่าน" หรือ "ถูก 95 จาก 108 ข้อ" -->
+<div class="scroll"><table>
+<tr><th>ตรวจอะไร</th><th>ควรเห็น</th><th>ผลจริง</th></tr>
+<tr><td>ลงเฟิร์มแวร์แล้วกด EN</td><td>ไฟ RGB สีเขียว</td><td>ยังไม่ได้ตรวจ</td></tr>
+<tr><td>เชื่อมทาง USB แล้วเขย่า</td><td>กราฟขยับตามมือ</td><td>ยังไม่ได้ตรวจ</td></tr>
+<tr><td>เก็บ 3 ท่า ท่าละ 2 รอบ แล้วสอน</td><td>คะแนนสอบจากมือจริง</td><td>ยังไม่ได้ตรวจ</td></tr>
+<tr><td>ทำแต่ละท่า</td><td>ไฟบนบอร์ดเปลี่ยนสีถูก</td><td>ยังไม่ได้ตรวจ</td></tr>
+<tr><td>ทำท่าที่ไม่เคยสอน</td><td>จดว่า AI ทายอะไร มั่นใจเท่าไร</td><td>ยังไม่ได้ตรวจ</td></tr>
+<tr><td>ถอดสาย ใช้ Wi-Fi</td><td>กราฟขยับบนมือถือ</td><td>ยังไม่ได้ตรวจ</td></tr>
+</table></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<p id="author"></p>
+<p><a data-repo="">โค้ดทั้งหมดบน GitHub</a> · สัญญาอนุญาต MIT · ได้แนวคิดการสอนจาก <a href="https://vsupacha.github.io/aiot-for-beginners/">AIoT for Beginners</a></p>
+</div></footer>
+<script type="module" src="js/site.js"></script>
+
+</body>
+</html>
